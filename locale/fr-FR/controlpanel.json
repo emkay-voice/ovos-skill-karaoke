@@ -1,6 +1,9 @@
 {
  "karaoke.title": "Karaoké",
  "karaoke.intro": "D'où viennent les chansons, et ce que l'écran montre pendant que l'appareil chante.",
+ "karaoke.style": "Comment il interprète la chanson",
+ "karaoke.style.talk": "Dit les paroles en rythme avec la musique (facile à comprendre)",
+ "karaoke.style.sing": "Chante la mélodie (autotune)",
  "karaoke.screen": "Pendant qu'il chante",
  "karaoke.screen.face": "Le visage chante",
  "karaoke.screen.lyrics": "Afficher les paroles",

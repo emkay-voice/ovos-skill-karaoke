@@ -17,6 +17,22 @@
    },
    "fields": [
     {
+     "name": "voice_style",
+     "label": "karaoke.style",
+     "type": "select",
+     "default": "talk",
+     "options": [
+      {
+       "value": "talk",
+       "label": "karaoke.style.talk"
+      },
+      {
+       "value": "sing",
+       "label": "karaoke.style.sing"
+      }
+     ]
+    },
+    {
      "name": "sing_screen",
      "label": "karaoke.screen",
      "type": "select",

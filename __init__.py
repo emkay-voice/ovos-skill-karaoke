@@ -63,6 +63,7 @@ class KaraokeSkill(OVOSSkill):
         self.settings.setdefault("songbook_url", SONGBOOK_URL)
         self.settings.setdefault("song_folders", [])
         self.settings.setdefault("sing_screen", "face")    # or "lyrics"
+        self.settings.setdefault("voice_style", "talk")    # say the words in time, or "sing" them
         (self.own_folder).mkdir(parents=True, exist_ok=True)
         # another skill asks for a song (a block in Emkay Blocks): as "sing <song>"
         self.add_event("ovos.karaoke.sing", self.handle_bus_sing)
@@ -242,7 +243,8 @@ class KaraokeSkill(OVOSSkill):
         data = self._song_bytes(entry)
         # karaoke too: a song may have lines the device says ("first, drums!")
         return stage.prepare(data, mode, self._cache, singer=self._singer(),
-                             voice_id=voice_id(self.lang), title=entry.title)
+                             voice_id=voice_id(self.lang), title=entry.title,
+                             talk=self.settings.get("voice_style", "talk") != "sing")
 
     def _perform(self, perf, title, band):
         """The band (the song's file) and, when Emkay sings, the voice (a

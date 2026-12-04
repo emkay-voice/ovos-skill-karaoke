@@ -68,3 +68,14 @@ def test_talked_lines_keep_the_voice_and_start_on_time(kar, speak):
     alone, _, _ = singer.sing(song, sr)
     a, b = int(hook[0].time * sr), int((hook[0].time + 1.0) * sr)
     assert np.std(vocal[a:b] - alone[a:b]) > 0.01                        # the choir sings too
+
+
+def test_every_song_is_talked_unless_set_to_sing(kar, speak, tmp_path):
+    """By default the words are said in time (every line), in the voice's own
+    tone; voice_style "sing" sings them on the melody - each kept apart."""
+    from ovos_skill_karaoke import stage
+    data = kar("hey_emkay")
+    talked = stage.prepare(data, "sing", tmp_path, Singer(speak, "en"), voice_id="v")
+    sung = stage.prepare(data, "sing", tmp_path, Singer(speak, "en"), voice_id="v", talk=False)
+    assert talked.vocal != sung.vocal
+    assert talked.song.talk and not sung.song.talk

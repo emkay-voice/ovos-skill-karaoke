@@ -1,6 +1,9 @@
 {
  "karaoke.title": "Karaoke",
  "karaoke.intro": "Hvor sangene kommer fra, og hvad skærmen viser, mens enheden synger.",
+ "karaoke.style": "Sådan fremfører den sangen",
+ "karaoke.style.talk": "Siger teksten i takt med musikken (let at forstå)",
+ "karaoke.style.sing": "Synger melodien (autotune)",
  "karaoke.screen": "Mens den synger",
  "karaoke.screen.face": "Ansigtet synger",
  "karaoke.screen.lyrics": "Vis teksten",

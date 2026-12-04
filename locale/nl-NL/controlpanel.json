@@ -1,6 +1,9 @@
 {
  "karaoke.title": "Karaoke",
  "karaoke.intro": "Waar de liedjes vandaan komen en wat het scherm laat zien terwijl het apparaat zingt.",
+ "karaoke.style": "Hoe het het lied brengt",
+ "karaoke.style.talk": "Zegt de tekst op de maat van de muziek (goed te verstaan)",
+ "karaoke.style.sing": "Zingt de melodie (autotune)",
  "karaoke.screen": "Tijdens het zingen",
  "karaoke.screen.face": "Het gezicht zingt",
  "karaoke.screen.lyrics": "De tekst tonen",

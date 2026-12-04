@@ -1,6 +1,9 @@
 {
  "karaoke.title": "Karaokea",
  "karaoke.intro": "Abestiak nondik datozen, eta gailuak abesten duen bitartean pantailak zer erakusten duen.",
+ "karaoke.style": "Abestia nola interpretatzen duen",
+ "karaoke.style.talk": "Letra musikaren erritmoan esaten du (erraz ulertzeko)",
+ "karaoke.style.sing": "Melodia abesten du (autotune)",
  "karaoke.screen": "Abesten duen bitartean",
  "karaoke.screen.face": "Aurpegiak abesten du",
  "karaoke.screen.lyrics": "Letra erakutsi",

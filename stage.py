@@ -4,9 +4,10 @@ The band is ovos-phal-plugin-midi, the device's MIDI instrument: it is given
 the song's file and plays it (built-in synth, FluidSynth, or a real
 instrument), so nothing has to be rendered first.
 
-  sing      Emkay sings: the band without the melody, in a key that suits
-            the voice, and the voice (singer.py) as a clip the instrument
-            plays in time with it. The voice is made once and kept (keyed by
+  sing      Emkay performs it: the band without the melody, in a key that
+            suits the voice, and the voice (singer.py) as a clip the
+            instrument plays in time with it - by default the words said in
+            time with the band (talk=True, easy to understand), or sung. The voice is made once and kept (keyed by
             the song and the voice), with the key used and the mouth
             movements, which the face needs
   karaoke   you sing: the band with the melody as a guide, in the song's key;
@@ -25,7 +26,7 @@ import numpy as np
 
 from .song import Song, load
 
-VERSION = "4"   # bump when the voice changes, so old ones are made again
+VERSION = "5"   # bump when the voice changes, so old ones are made again
 SR = 24000
 
 
@@ -68,8 +69,11 @@ def ready(data: bytes, mode: str, cache_dir: Path, voice_id: str) -> bool:
 
 
 def prepare(data: bytes, mode: str, cache_dir: Path, singer=None, voice_id: str = "",
-            title: str = "", progress=None) -> Performance:
+            title: str = "", progress=None, talk: bool = True) -> Performance:
     song = load(data, title=title)
+    if talk and mode == "sing":
+        song.talk = [(0.0, song.length + 60.0)]       # every line said in time, not sung
+        voice_id = f"{voice_id}|talk"
     if mode != "sing" and not (song.spoken and singer):
         return Performance(song, mode, data)
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -82,7 +86,8 @@ def prepare(data: bytes, mode: str, cache_dir: Path, singer=None, voice_id: str 
         else:                                   # only the spoken lines
             vocal, visemes = singer.speak_lines(song, SR)
             transpose = 0
-        vocal = vocal * (0.8 / (np.abs(vocal).max() or 1.0))
+        # talking is denser than singing: a little lower, so the band is heard
+        vocal = vocal * ((0.68 if song.talk else 0.8) / (np.abs(vocal).max() or 1.0))
         _write_wav(path, vocal, SR)
         m = {"transpose": transpose, "visemes": visemes}
         meta.write_text(json.dumps(m))

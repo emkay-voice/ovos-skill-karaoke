@@ -1,13 +1,15 @@
 # <img src='icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Karaoke
 
-Your OVOS sings - with its own voice, autotuned onto the melody, with a band
-behind it. Or it plays the band and you sing: karaoke, with the words, the
-chords and the melody on the screen.
+Your OVOS performs songs with a band behind it, in its own voice: it says
+the words in time with the music, so you can understand every word - or,
+if you set it to, sings them, autotuned onto the melody. Or it plays the
+band and you sing: karaoke, with the words, the chords and the melody on the
+screen.
 
 Songs are ordinary MIDI-karaoke files (`.kar`). A few come with the skill,
 more are in the online songbook, and your own `.kar` files are welcome.
-Everything is made on the device. The voice is the device's own TTS, sung in
-Python. The band is [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi),
+Everything is made on the device. The voice is the device's own TTS, put in
+time with the band (or sung) in Python. The band is [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi),
 the device's MIDI instrument, which comes with the skill. Nothing is sent
 anywhere, and it works on any [OpenVoiceOS](https://openvoiceos.org): a
 Mark II, a Raspberry Pi, a PC, Docker, or [Emkay](https://github.com/emkay-voice/emkay)
@@ -16,9 +18,20 @@ in a browser, where it was made.
 [![Build](https://github.com/emkay-voice/ovos-skill-karaoke/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-karaoke/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-karaoke.svg)](https://pypi.org/project/ovos-skill-karaoke/)
 
+## Said in time, or sung
+
+A TTS voice singing a melody is fun, but the words get hard to make out. So
+by default every song is *said in time*: each line is spoken whole, in the
+voice's normal tone, starting on its beat and fitted to end with its last
+note - in every language, and your own `.kar` files too. In the control
+panel (*How it performs the song*) it can be set to sing the melody instead,
+autotuned (`"voice_style": "sing"` in settings.json). A song can also say
+only some of its bars and sing the rest (`%%talk` in its source, see
+DEVELOPMENT.md).
+
 ## Usage
 ```
-"sing Daisy Bell"                   the device sings
+"sing Daisy Bell"                   the device performs it
 "karaoke Jingle Bells"              you sing
 "start karaoke"
 "what songs can you sing"

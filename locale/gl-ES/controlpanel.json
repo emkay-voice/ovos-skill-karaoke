@@ -1,6 +1,9 @@
 {
  "karaoke.title": "Karaoke",
  "karaoke.intro": "De onde veñen as cancións e que amosa a pantalla mentres o dispositivo canta.",
+ "karaoke.style": "Como interpreta a canción",
+ "karaoke.style.talk": "Di a letra ao ritmo da música (doado de entender)",
+ "karaoke.style.sing": "Canta a melodía (autotune)",
  "karaoke.screen": "Mentres canta",
  "karaoke.screen.face": "A cara canta",
  "karaoke.screen.lyrics": "Amosar a letra",

@@ -662,8 +662,6 @@ def bigrock(song, spans, bpb):
     drums.note(stop, 1.0, 49, 127)
     drums.note(stop, 1.0, 57, 127)
     drums.note(stop, 0.3, 36, 127)
-    for part in (drums, bass, rhythm, lead, organ):         # a little under the voice
-        part.ev = [(t, on, p, int(v * 0.85)) for t, on, p, v in part.ev]
     return [drums, bass, rhythm, lead, organ], 30            # distortion guitar guide melody
 
 
