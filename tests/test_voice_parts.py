@@ -48,3 +48,23 @@ def test_sings_in_tune(kar, speak):
                 hits += 1
     assert total > 10 and hits / total > 0.9
     assert visemes and all(visemes[i][1] <= visemes[i + 1][1] for i in range(len(visemes) - 1))
+
+
+def test_talked_lines_keep_the_voice_and_start_on_time(kar, speak):
+    """A talked line is said whole, starting on its first note, in the voice's
+    own tone (150 Hz for the stand-in voice) - and the choir adds voices."""
+    song = load(kar("get_an_emkay"))
+    singer = Singer(speak, "en")
+    sr = 22050
+    vocal, _, _ = singer.sing(song, sr)
+    first = song.lines[0][0].notes[0].start
+    count_in = song.spoken[0][0] + 2.5                                 # "One, two, three, four!"
+    assert np.abs(vocal[int(count_in * sr): int((first - 0.1) * sr)]).max() < 0.01   # nothing before it
+    seg = vocal[int(first * sr): int((first + 1.0) * sr)]
+    f0, _, _ = yin_f0(seg, sr)
+    assert abs(np.median(f0[f0 > 0]) - 150) < 10                         # its own tone
+    hook = next(ln for ln in song.lines if any(a - 0.05 <= ln[0].time < b for a, b in song.choir))
+    song.choir = []
+    alone, _, _ = singer.sing(song, sr)
+    a, b = int(hook[0].time * sr), int((hook[0].time + 1.0) * sr)
+    assert np.std(vocal[a:b] - alone[a:b]) > 0.01                        # the choir sings too

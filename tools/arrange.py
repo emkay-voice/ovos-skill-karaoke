@@ -510,10 +510,167 @@ def tango(song, spans, bpb):
     return [bando, bass, piano, strings], 40          # violin guide melody
 
 
+def _in(t, spans_):
+    return any(a <= t < a + n for a, n in spans_)
+
+
+# the guitar solo: minor pentatonic over the rock chords, written out so it is
+# the same every time - (beat in the bar, length, pitch, velocity), bar by bar,
+# written in E and moved to the song's key
+_SOLO = [
+    [(0, 0.5, 76, 110), (0.5, 0.5, 79, 100), (1, 1.5, 81, 112), (2.5, 0.5, 79, 96), (3, 1, 76, 104)],
+    [(0, 0.25, 74, 96), (0.25, 0.25, 76, 98), (0.5, 0.5, 79, 104), (1, 2.5, 83, 118), (3.5, 0.5, 81, 100)],
+    [(0, 0.25, 81, 104), (0.25, 0.25, 79, 100), (0.5, 0.25, 76, 98), (0.75, 0.25, 79, 100),
+     (1, 0.25, 81, 104), (1.25, 0.25, 79, 100), (1.5, 0.25, 76, 98), (1.75, 0.25, 74, 96),
+     (2, 2, 76, 112)],
+    [(0, 0.5, 71, 100), (0.5, 0.5, 74, 102), (1, 0.5, 76, 106), (1.5, 0.5, 79, 108),
+     (2, 0.5, 81, 110), (2.5, 0.5, 83, 112), (3, 1, 86, 118)],
+    [(0, 3, 88, 122), (3, 0.5, 86, 104), (3.5, 0.5, 83, 100)],
+    [(k * 0.25, 0.25, (88, 86, 83, 81)[k % 4], 100 + (k % 4) * 4) for k in range(16)],
+    [(k * 0.25, 0.25, (83, 81, 79, 76)[k % 4], 98 + (k % 4) * 4) for k in range(16)],
+    [(0, 0.5, 79, 104), (0.5, 0.5, 81, 106), (1, 3, 83, 116)],
+    [(0, 0.5, 76, 108), (0.5, 0.25, 79, 100), (0.75, 0.25, 81, 102), (1, 1, 83, 112),
+     (2, 0.5, 86, 110), (2.5, 0.5, 88, 114), (3, 1, 91, 120)],
+    [(k * 0.25, 0.25, (88, 91, 88, 86)[k % 4], 104 + (k % 2) * 8) for k in range(16)],
+    [(0, 4, 95, 124)],                                            # the screaming high note
+    [(0, 3, 95, 116), (3, 0.25, 91, 100), (3.25, 0.25, 88, 100), (3.5, 0.5, 83, 104)],
+]
+
+
+def _power(name, low=40):
+    """A power chord: root, fifth, octave."""
+    r = bass_note(name, low)
+    return [r, r + 7, r + 12]
+
+
+def bigrock(song, spans, bpb):
+    """Heavy rock where very busy drums and the bass carry it and a
+    distorted guitar runs up and down the scale all the way - softly and
+    high while the voice is on, so the words come through, loud in the gaps.
+    Nothing plays before %%enter drums/bass/guitar <bar> (a count-in, or an
+    a cappella start); a written-out guitar solo (%%solo guitar <bar>
+    <bars>) and an ending that won't end (%%ending <bar> <bars>). The band
+    sits a little under the voice."""
+    drums, bass = Part("Drums", 9, 0), Part("Bass", 1, 34)
+    rhythm, lead = Part("Rhythm guitar", 2, 30), Part("Lead guitar", 3, 30)
+    organ = Part("Organ", 4, 18)
+    ex = getattr(song, "extra", {})
+    off = getattr(song, "intro_bars", INTRO_BARS) * bpb
+    enter = getattr(song, "enter", {})
+    d0 = enter.get("drums", 0) * bpb
+    b0 = enter.get("bass", enter.get("drums", 0)) * bpb
+    g0 = enter.get("guitar", enter.get("band", 0)) * bpb
+    g_at, g_n = (x * bpb for x in ex.get("solo", {}).get("guitar", (-1, 0)))
+    choir_at = [(a * bpb, n * bpb) for a, n in ex.get("choir", [])]
+    e_at, e_n = ex.get("ending", (spans[-1][1] / bpb - 1, 1))
+    final = e_at * bpb
+    end = final + e_n * bpb
+    sung = sorted((n.start + off, n.start + off + n.dur) for n in song.notes if n.midi is not None)
+
+    def singing(a, b):                  # is a note sung between beats a and b?
+        return any(x < b - 1e-6 and y > a + 1e-6 for x, y in sung)
+
+    sections = [d0, b0, g0, g_at, g_at + g_n, final] + [a for a, _ in choir_at] + \
+               [a + n for a, n in choir_at]
+
+    # ---- drums
+    t, bar = d0, 0
+    while t < final - 1e-6:
+        nxt_section = any(abs(t + bpb - m) < 1e-6 for m in sections)
+        chorus = _in(t, choir_at)
+        for k in range(16):                                 # busy sixteenths on the hi-hat (ride in the chorus)
+            drums.note(t + k * 0.25, 0.12, 51 if chorus and k % 2 == 0 else 42,
+                       (92 if k % 4 == 0 else 74 if k % 2 == 0 else 54))
+        for o, v in ((0, 118), (0.75, 88), (1.5, 100), (2, 114), (2.75, 86), (3.25, 92)):
+            drums.note(t + o, 0.2, 36, v)                   # a kick that won't sit still
+        drums.note(t + 1, 0.25, 38, 118)                    # the backbeat, with ghost notes
+        drums.note(t + 3, 0.25, 38, 124)
+        for o in (1.75, 2.5, 3.75):
+            drums.note(t + o, 0.12, 38, 46)
+        if nxt_section or bar % 2 == 1:                     # a fill every other bar
+            fill = [(2, 38), (2.25, 38), (2.5, 48), (2.75, 47), (3, 45), (3.25, 45), (3.5, 43), (3.75, 41)]
+            for o, p in (fill if nxt_section or bar % 4 == 3 else fill[5:]):
+                drums.note(t + o, 0.2, p, 104)
+        if any(abs(t - m) < 1e-6 for m in sections) or bar % 8 == 0:
+            drums.note(t, 1.2, 49, 118)
+        t += bpb
+        bar += 1
+
+    # ---- bass, rhythm guitar, and the lead guitar running all the way
+    run_up = [0, 3, 5, 7, 10, 12, 15, 17]                   # minor pentatonic, the rock way
+    for a, b, name in spans:
+        t = a
+        while t < b - 1e-6 and t < final - 1e-6:
+            r = bass_note(name, 28)
+            bar_no = int(round(t / bpb))
+            if t >= b0:                                     # the bass carries: a driving line
+                line = [r, r, r + 12, r, r + 7, r, r + 10, r + 12]
+                for k, p in enumerate(line):
+                    bass.note(t + k * 0.5, 0.45, p, 112 if k in (0, 4) else 96)
+            if t >= g0:
+                for o, v in ((0, 76), (1.5, 62), (2, 68)):  # power-chord hits with the kick
+                    for p in _power(name):
+                        rhythm.note(t + o, 0.4 if o else 0.9, p, v)
+                if not (g_at <= t < g_at + g_n):
+                    root = bass_note(name, 52)
+                    for half in (0, 2):                     # quieter and higher under the voice,
+                        h = t + half                        # loud runs in the gaps
+                        up = (bar_no * 2 + half // 2) % 3 != 2
+                        steps = run_up if up else run_up[::-1]
+                        if singing(h, h + 2):
+                            for k, iv in enumerate(steps[::2]):
+                                lead.note(h + k * 0.5, 0.45, root + 12 + iv, 58 + (k % 2) * 6)
+                        else:
+                            for k, iv in enumerate(steps):
+                                lead.note(h + k * 0.25, 0.24, root + iv, 96 + (k % 4) * 6)
+            t += bpb
+
+    # ---- the guitar solo, written out
+    if g_n:
+        home = chord_pcs(next(name for a, b, name in spans if b > a))[0]
+        move = (home - 4) % 12
+        move = move - 12 if move > 6 else move
+        for i in range(int(round(g_n / bpb))):
+            for o, d, p, v in _SOLO[i % len(_SOLO)]:
+                lead.note(g_at + i * bpb + o, d, p + move, v)
+
+    # ---- the ending that won't end, then the last hit
+    last = spans[-1][2]
+    for o in (0, 0.5, 1):
+        for p in _power(last):
+            rhythm.note(final + o, 0.3, p, 124)
+        bass.note(final + o, 0.3, bass_note(last, 28), 124)
+        drums.note(final + o, 0.25, 36, 120)
+        drums.note(final + o, 0.25, 38, 118)
+    hold = final + 1.5
+    stop = end - 1.0
+    t = hold
+    while t < stop - 1e-6:
+        for p in _power(last):
+            rhythm.note(t, 0.12, p, 100)
+        bass.note(t, 0.12, bass_note(last, 28), 104)
+        drums.note(t, 0.1, [41, 43, 45, 47, 48, 50][int(t * 4) % 6], 96)
+        if abs(t % 1) < 1e-6:
+            drums.note(t, 0.8, 49 if int(t) % 2 else 57, 112)
+        t += 0.125
+    for p in voicing(last, 55):
+        organ.note(hold, stop - hold, p, 70)
+    lead.note(hold, stop - hold, bass_note(last, 76) + 12, 110)
+    for p in _power(last) + [bass_note(last, 40) + 24]:
+        rhythm.note(stop, 1.0, p, 127)
+    bass.note(stop, 1.0, bass_note(last, 28), 127)
+    drums.note(stop, 1.0, 49, 127)
+    drums.note(stop, 1.0, 57, 127)
+    drums.note(stop, 0.3, 36, 127)
+    for part in (drums, bass, rhythm, lead, organ):         # a little under the voice
+        part.ev = [(t, on, p, int(v * 0.85)) for t, on, p, v in part.ev]
+    return [drums, bass, rhythm, lead, organ], 30            # distortion guitar guide melody
+
+
 STYLES = {"waltz": waltz, "sleigh": sleigh, "disco": disco,
           "rocknroll": rocknroll, "lullaby": lullaby, "reggae": reggae, "hymn": hymn,
           "round": round_, "nursery": nursery, "swing": swing,
-          "tango": tango}
+          "tango": tango, "bigrock": bigrock}
 SWING = {"rocknroll", "swing"}
 
 
@@ -534,6 +691,26 @@ def directives(text: str):
             _, bar, words = ln.split(None, 2)
             say.append((float(bar), words.strip()))
     return intro, enter, say
+
+
+def extras(text: str) -> dict:
+    """A style's own lines (bigrock): %%solo <part> <bar> <bars>, %%ending
+    <bar> <bars> - and for any style %%choir <bar> <bars>, ... (bars sung or
+    said by several voices) and %%talk <bar> <bars>, ... (bars where the
+    words are said in time, not sung)."""
+    out = {"solo": {}, "choir": [], "talk": []}
+    for ln in text.splitlines():
+        w = ln.split()
+        if ln.startswith("%%solo"):
+            out["solo"][w[1]] = (float(w[2]), float(w[3]))
+        elif ln.startswith("%%ending"):
+            out["ending"] = (float(w[1]), float(w[2]))
+        elif ln.startswith("%%choir") or ln.startswith("%%talk"):
+            key = "choir" if ln.startswith("%%choir") else "talk"
+            for item in ln[len("%%" + key):].split(","):
+                a, n = item.split()
+                out[key].append((float(a), float(n)))
+    return out
 
 
 def with_lyrics(abc: str, lyrics: str) -> str:
@@ -600,6 +777,7 @@ def arrange(src: Path, lyrics: Path | None = None) -> tuple[bytes, dict]:
     song = parse(text)
     bpb = song.beats_per_bar
     song.intro_bars, song.enter, says = directives(text)
+    song.extra = extras(text)
     offset = song.intro_bars * bpb
     end = offset + song.length_beats + bpb            # one bar to finish
     spans = chord_spans(song, offset, end)
@@ -679,6 +857,11 @@ def arrange(src: Path, lyrics: Path | None = None) -> tuple[bytes, dict]:
         last = tick
     chords.append(mido.MetaMessage("end_of_track", time=0))
     mid.tracks.append(chords)
+    from song import CHOIR, TALK, cue_track
+    for key, name, prefix in (("choir", "Choir cues", CHOIR), ("talk", "Talk cues", TALK)):
+        if song.extra[key]:
+            mid.tracks.append(cue_track(name, prefix, [(int(round(a * bpb * TPB)), int(round((a + n) * bpb * TPB)))
+                                                       for a, n in song.extra[key]]))
     if says:
         from song import spoken_track
         mid.tracks.append(spoken_track([(int(round(bar * bpb * TPB)), words) for bar, words in says]))

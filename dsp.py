@@ -209,7 +209,8 @@ def psola(src, marks, periods, voiced, segments, out, wsum, f0_at, sr,
             p, v = force, True
         if v:
             f = f0_at(t / sr)
-            tp = int(round(sr / f)) if f > 0 else p
+            # f > 0: that pitch; f < 0: the voice's own, times -f; 0: its own
+            tp = int(round(sr / f)) if f > 0 else int(round(p / -f)) if f < 0 else p
             hw = min(p, tp)                  # window no wider than 2 target periods
         else:
             tp, hw = p, p

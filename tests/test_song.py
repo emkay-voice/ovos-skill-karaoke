@@ -139,3 +139,15 @@ def test_the_tango(kar):
     assert all(x.notes for x in s.syllables)
     langs = sorted(p.name.split(".")[1] for p in (Path(__file__).parents[1] / "songs").glob("emkay_tango.*.kar"))
     assert langs == ["ca", "da", "de", "es", "eu", "fr", "gl", "it", "nl", "pt"]
+
+
+def test_get_an_emkay_is_talked_with_a_choir(kar):
+    """Get an Emkay: every line is talked (not sung), the hooks by a choir,
+    and the band has a written-out guitar solo."""
+    song = load(kar("get_an_emkay"))
+    assert song.talk and song.talk[0][0] == 0
+    assert all(any(a - 0.05 <= ln[0].time < b for a, b in song.talk) for ln in song.lines)
+    assert len(song.choir) == 4
+    hooks = [" ".join(s.text for s in ln) for ln in song.lines if any(a - 0.05 <= ln[0].time < b for a, b in song.choir)]
+    assert "Get an Em kay" in hooks and "to night" in hooks
+    assert any(m.name == "Lead guitar" for tr in song.midi.tracks for m in tr if m.type == "track_name")

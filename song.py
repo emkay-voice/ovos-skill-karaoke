@@ -65,6 +65,12 @@ class Song:
     #: [(seconds, text)]: lines said with the normal voice, not sung (a
     #: cue_marker "say:<text>" in the file, as our songbook writes them)
     spoken: list = field(default_factory=list)
+    #: [(start, end)] seconds sung by a choir - several voices on the same
+    #: line (cue_markers "choir:on" / "choir:off")
+    choir: list = field(default_factory=list)
+    #: [(start, end)] seconds where the words are said, not sung - in the
+    #: voice's own tone, in time with the band (cue_markers "talk:on/off")
+    talk: list = field(default_factory=list)
 
     @property
     def lines(self) -> list[list[Syllable]]:
@@ -411,7 +417,8 @@ def load(data: bytes, title: str = "", language: str = "") -> Song:
     length = mid.length
     chords = marked_chords(mid, sec) or detect_chords(tracks, mel, length, beat * meter, split)
     lang = {"en": "en", "eng": "en", "da": "da", "dan": "da"}.get(language[:3], language[:2] or "en")
-    return Song(title or "", lang, syllables, chords, mid, mel, length, spoken_lines(mid, sec))
+    return Song(title or "", lang, syllables, chords, mid, mel, length, spoken_lines(mid, sec),
+                cue_spans(mid, sec, CHOIR), cue_spans(mid, sec, TALK))
 
 
 SAY = "say:"
@@ -426,6 +433,42 @@ def spoken_lines(mid: mido.MidiFile, sec) -> list:
             if m.type == "cue_marker" and m.text.startswith(SAY) and m.text[len(SAY):].strip():
                 out.append((sec(t), m.text[len(SAY):].strip()))
     return sorted(out)
+
+
+CHOIR = "choir:"
+TALK = "talk:"
+
+
+def cue_spans(mid: mido.MidiFile, sec, prefix: str) -> list:
+    """[(start, end)] seconds between cue_markers "<prefix>on" and "<prefix>off"."""
+    marks = []
+    for tr in mid.tracks:
+        t = 0
+        for m in tr:
+            t += m.time
+            if m.type == "cue_marker" and m.text.startswith(prefix):
+                marks.append((sec(t), m.text[len(prefix):].strip()))
+    out, start = [], None
+    for t, what in sorted(marks):
+        if what == "on":
+            start = t
+        elif what == "off" and start is not None:
+            out.append((start, t))
+            start = None
+    return out
+
+
+def cue_track(name: str, prefix: str, spans_ticks):
+    """Spans as cue markers "<prefix>on" / "<prefix>off": [(start_tick, end_tick)]."""
+    tr = mido.MidiTrack()
+    tr.append(mido.MetaMessage("track_name", name=name, time=0))
+    ev = sorted([(a, "on") for a, _ in spans_ticks] + [(b, "off") for _, b in spans_ticks])
+    last = 0
+    for tick, what in ev:
+        tr.append(mido.MetaMessage("cue_marker", text=prefix + what, time=tick - last))
+        last = tick
+    tr.append(mido.MetaMessage("end_of_track", time=0))
+    return tr
 
 
 # ------------------------------------------------------------------ writing
