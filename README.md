@@ -217,3 +217,7 @@ found as tiles on the screen and asks which one to sing.
 
 ## Tags
 #karaoke #singing #music #midi #fun
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
