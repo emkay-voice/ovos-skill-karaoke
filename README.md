@@ -76,7 +76,7 @@ device says it is warming up its voice); after that it starts at once.
 | Twinkle, Twinkle, Little Star | nursery | ships with the skill |
 | Silent Night | lullaby | online songbook |
 | Emkay Rock | rock'n'roll | online songbook |
-| Get an Emkay | heavy rock, talked in time, with a guitar solo | online songbook, in English for everyone |
+| Get an Emkay | heavy rock, with a guitar solo | online songbook, in 11 languages |
 | Offline Island | reggae | online songbook |
 | Jingle Bells | sleigh ride | online songbook |
 
@@ -94,13 +94,13 @@ Emkay songs are new, written for this songbook. All arrangements are the
 songbook's own and free to use (CC0).
 
 *Get an Emkay* is a nod to Gasolin', the Danish band that sang rock in
-English: a new song (none of theirs, words or melody). It isn't sung: the
+English: a new song (none of theirs, words or melody). It is always said, never sung: the
 device says the words in its own normal voice, each line starting on its
 beat, with a choir of four of its own voices on "Get an Emkay ... tonight!",
 over heavy rock - busy drums and bass carrying it, a guitar running up and
-down the scale, a guitar solo and an ending that won't end. It is in
-English on every device, said by the device's own voice, accent and all:
-Danes doing English rock is the point.
+down the scale, a guitar solo and an ending that won't end. It is in all
+the languages Emkay speaks ("Få en Emkay", "Hol ein Emkay", "Prends un
+Emkay", ...), each a rewrite as silly as the English, not a translation.
 
 ### In other languages
 
