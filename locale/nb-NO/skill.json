@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-karaoke.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-karaoke",
+  "package_name": "ovos-skill-karaoke",
+  "pip_spec": "ovos-skill-karaoke",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Karaoke",
+  "description": "Synger sanger med enhetens egen stemme, autotunet på melodien med et band bak - eller spiller karaoke for deg, med tekst, akkorder og melodi på skjermen. Kjører på enheten; dine egne .kar-filer er velkomne.",
+  "examples": [
+    "syng Daisy Bell",
+    "karaoke Jingle Bells",
+    "syng en sang",
+    "hvilke sanger kan du synge"
+  ],
+  "tags": [
+    "karaoke",
+    "singing",
+    "music",
+    "fun"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-karaoke/main/icon.png"
+}
