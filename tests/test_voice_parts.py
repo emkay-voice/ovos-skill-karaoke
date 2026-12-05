@@ -79,3 +79,18 @@ def test_every_song_is_talked_unless_set_to_sing(kar, speak, tmp_path):
     sung = stage.prepare(data, "sing", tmp_path, Singer(speak, "en"), voice_id="v", talk=False)
     assert talked.vocal != sung.vocal
     assert talked.song.talk and not sung.song.talk
+
+
+def test_clarify_brings_out_a_muffled_voice_only():
+    """A voice with little 1-4 kHz gets it brought out; a clear one is left alone."""
+    from ovos_skill_karaoke.dsp import clarify
+    sr = 22050
+    t = np.arange(sr * 2) / sr
+    muffled = np.sin(2 * np.pi * 150 * t) + 0.02 * np.sin(2 * np.pi * 2000 * t)
+    clear = np.sin(2 * np.pi * 150 * t) + 0.6 * np.sin(2 * np.pi * 2000 * t)
+    y, boost = clarify(muffled, sr)
+    assert boost > 2
+    spec = np.abs(np.fft.rfft(y))
+    assert spec[4000] / spec[300] > 2 * (0.02 / 1.0)        # 2 kHz bin up, 150 Hz bin kept
+    same, none = clarify(clear, sr)
+    assert none == 1.0 and np.array_equal(same, clear)

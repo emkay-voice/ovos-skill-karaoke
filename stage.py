@@ -24,9 +24,10 @@ from pathlib import Path
 
 import numpy as np
 
+from .dsp import clarify
 from .song import Song, load
 
-VERSION = "5"   # bump when the voice changes, so old ones are made again
+VERSION = "6"   # bump when the voice changes, so old ones are made again
 SR = 24000
 
 
@@ -86,8 +87,14 @@ def prepare(data: bytes, mode: str, cache_dir: Path, singer=None, voice_id: str 
         else:                                   # only the spoken lines
             vocal, visemes = singer.speak_lines(song, SR)
             transpose = 0
-        # talking is denser than singing: a little lower, so the band is heard
-        vocal = vocal * ((0.68 if song.talk else 0.8) / (np.abs(vocal).max() or 1.0))
+        level = 0.8
+        if song.talk:
+            # talking is denser than singing, so a little lower to let the band
+            # through - but a muffled voice gets its words brought out, and
+            # stays louder over the band (up to 25%), or it drowns
+            vocal, boost = clarify(vocal, SR)
+            level = 0.68 * min(1.25, boost ** 0.25)
+        vocal = vocal * (level / (np.abs(vocal).max() or 1.0))
         _write_wav(path, vocal, SR)
         m = {"transpose": transpose, "visemes": visemes}
         meta.write_text(json.dumps(m))

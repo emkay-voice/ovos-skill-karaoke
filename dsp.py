@@ -237,3 +237,28 @@ def psola(src, marks, periods, voiced, segments, out, wsum, f0_at, sr,
 
 def midi_hz(m):
     return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def clarify(x: np.ndarray, sr: int, target: float = 0.15, most_db: float = 12.0):
+    """Bring out the 1-4 kHz "presence" where consonants live, as much as a
+    voice lacks it, so the words cut through a band. Some TTS voices are
+    muffled (a few % of their energy there, against 15-30% for clear ones);
+    those get up to `most_db` there, clear voices nothing. Returns the
+    voice and the boost given (1.0: none)."""
+    if len(x) < sr // 4:
+        return x, 1.0
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(len(x), 1 / sr)
+    power = np.abs(X) ** 2
+    total = power[(f >= 80) & (f < 8000)].sum()
+    if not total:
+        return x, 1.0
+    share = power[(f >= 1000) & (f < 4000)].sum() / total
+    if share >= target:
+        return x, 1.0
+    boost = min(10 ** (most_db / 20), np.sqrt(target / max(share, 1e-4)))
+    # a smooth hill: up from 700 Hz, full 1.5-4 kHz, back down by 7 kHz
+    rise = np.clip((f - 700) / 800, 0, 1)
+    fall = np.clip((7000 - f) / 3000, 0, 1)
+    hill = (np.sin(rise * np.pi / 2) ** 2) * (np.sin(fall * np.pi / 2) ** 2)
+    return np.fft.irfft(X * (1 + (boost - 1) * hill), n=len(x)), float(boost)
