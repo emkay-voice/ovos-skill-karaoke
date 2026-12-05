@@ -45,8 +45,9 @@ DEVELOPMENT.md).
 ```
 
 It speaks every language Emkay does: English, Danish, German, Spanish,
-French, Italian, Dutch, Portuguese (Portugal and Brazil), Catalan, Basque and
-Galician.
+French, Italian, Dutch, Portuguese (Portugal and Brazil), Catalan, Basque,
+Galician, Swedish and Norwegian Bokmål. (The songs themselves are not in Swedish
+or Norwegian yet, so those languages sing the English versions.)
 
 Asked to sing just *a* song, it is a little shy at first - "Oh no, you'll
 just laugh at me" - until you encourage it. Then it gives in with *Emkay's

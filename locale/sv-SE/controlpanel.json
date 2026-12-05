@@ -1,0 +1,14 @@
+{
+ "karaoke.title": "Karaoke",
+ "karaoke.intro": "Var låtarna kommer ifrån, och vad skärmen visar medan enheten sjunger.",
+ "karaoke.style": "Så framför den låten",
+ "karaoke.style.talk": "Säger texten i takt med musiken (lätt att förstå)",
+ "karaoke.style.sing": "Sjunger melodin (autotune)",
+ "karaoke.screen": "Medan den sjunger",
+ "karaoke.screen.face": "Ansiktet sjunger",
+ "karaoke.screen.lyrics": "Visa texten",
+ "karaoke.songbook": "Sångbok på nätet",
+ "karaoke.songbook.hint": "Lämna den tom för att bara sjunga låtarna på enheten.",
+ "karaoke.folders": "Dina egna låtmappar",
+ "karaoke.folders.hint": "En mapp per rad, med dina egna .kar-filer. Dina egna låtar kommer först."
+}

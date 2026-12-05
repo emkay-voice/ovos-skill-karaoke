@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "sjung daisy bell", "lang": "sv-SE", "intent_label": "sing", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "sjung en låt", "lang": "sv-SE", "intent_label": "sing_any", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "karaoke jingle bells", "lang": "sv-SE", "intent_label": "karaoke", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "starta karaoke", "lang": "sv-SE", "intent_label": "karaoke_any", "machine_generated": true, "needs_manual": true}
+{"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "vilka låtar kan du sjunga", "lang": "sv-SE", "intent_label": "list_songs", "machine_generated": true, "needs_manual": true}
