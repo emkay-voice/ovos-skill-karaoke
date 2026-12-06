@@ -328,6 +328,10 @@ class KaraokeSkill(OVOSSkill):
             self._last_sung = time.time()
             self.speak_dialog("after_song")
 
+    def can_stop(self, message=None) -> bool:
+        """ovos-workshop 8 asks before it stops a skill: only while a song is on."""
+        return self._run is not None
+
     def stop(self):
         with self._lock:
             run, self._run = self._run, None
