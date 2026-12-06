@@ -37,8 +37,8 @@ def skill(tmp_path, monkeypatch, speak):
     monkeypatch.setattr(sk.KaraokeSkill, "dialog_renderer",
                         MagicMock(render=lambda name, data: "and"), raising=False)
     s.status = MagicMock()
-    s.get_response = MagicMock(return_value=None)
-    s.ask_yesno = MagicMock(return_value=None)
+    s.listen_for_answer = MagicMock(return_value=None)
+    s.ask_yes_no = MagicMock(return_value=None)
 
     def voc_match(utt, name, lang=None, exact=False):
         words = (ROOT / "locale" / "en-US" / f"{name}.voc").read_text().splitlines()
@@ -142,9 +142,9 @@ def test_karaoke_shows_the_sheet(skill):
 def test_a_song_read_as_a_name_is_the_shy_question(skill):
     """"can you sing a song?" matches "can you sing {song}" with song "a
     song": that is no title, so it gets shy as "sing_any" does."""
-    skill.get_response.return_value = "come on"
+    skill.listen_for_answer.return_value = "come on"
     skill.handle_sing(MagicMock(data={"song": "a song"}))
-    assert skill.get_response.call_args[0][0] == "shy"
+    assert skill.listen_for_answer.call_args[0][0] == "shy"
     assert played(skill)
 
 
@@ -165,15 +165,15 @@ def test_shy_then_sings_when_encouraged(skill, monkeypatch):
     """With no song that gives in by itself: "here goes nothing", as Mycroft."""
     pick = skill._pick_any
     monkeypatch.setattr(skill, "_pick_any", lambda tag="": None if tag else pick())
-    skill.get_response.return_value = "oh come on"
+    skill.listen_for_answer.return_value = "oh come on"
     skill.handle_sing_any(MagicMock(data={}))
-    assert skill.get_response.call_args[0][0] == "shy"
+    assert skill.listen_for_answer.call_args[0][0] == "shy"
     assert [c[0][0] for c in skill.speak_dialog.call_args_list][:2] == ["okay_then", "warming_up"]
     assert played(skill)
 
 
 def test_shy_and_stays_shy(skill):
-    skill.get_response.return_value = "no it's fine"
+    skill.listen_for_answer.return_value = "no it's fine"
     skill.handle_sing_any(MagicMock(data={}))
     skill.speak_dialog.assert_called_with("maybe_later")
     assert played(skill) is None
@@ -182,21 +182,21 @@ def test_shy_and_stays_shy(skill):
 def test_not_shy_right_after_singing(skill):
     skill._last_sung = time.time()
     skill.handle_sing_any(MagicMock(data={}))
-    assert not skill.get_response.called and played(skill)
+    assert not skill.listen_for_answer.called and played(skill)
 
 
 def test_find_a_song(skill):
-    skill.ask_yesno.return_value = "yes"
+    skill.ask_yes_no.return_value = "yes"
     skill.handle_find(MagicMock(data={"query": "lullaby"}))
-    assert skill.ask_yesno.call_args[0][1] == {"song": "Goodnight from Emkay"}
+    assert skill.ask_yes_no.call_args[0][1] == {"song": "Goodnight from Emkay"}
     skill.gui.show_page.assert_any_call("SYSTEM_grid", override_idle=60)
     assert title(skill) == "Goodnight from Emkay"
 
 
 def test_find_many_and_pick_one(skill):
-    skill.get_response.return_value = "the disco one"
+    skill.listen_for_answer.return_value = "the disco one"
     skill.handle_find(MagicMock(data={"query": "emkay"}))
-    assert skill.get_response.call_args[0][0] == "found_many"
+    assert skill.listen_for_answer.call_args[0][0] == "found_many"
     assert title(skill) == "Hey Emkay"
 
 
@@ -208,7 +208,7 @@ def test_nothing_found(skill):
 def test_coaxed_it_sings_the_song_that_gives_in(skill, monkeypatch):
     """"come on" - and Emkay's Swing starts by giving in itself ("Okay...
     okay, I'll sing"), so no "here goes nothing" first."""
-    skill.get_response.return_value = "oh come on"
+    skill.listen_for_answer.return_value = "oh come on"
     skill.handle_sing_any(MagicMock(data={}))
     spoken = [c[0][0] for c in skill.speak_dialog.call_args_list]
     assert "okay_then" not in spoken

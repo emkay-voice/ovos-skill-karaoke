@@ -30,8 +30,10 @@ from pathlib import Path
 
 from ovos_bus_client.message import Message
 from ovos_workshop.decorators import intent_handler
+from ovos_workshop.skills.converse import ConversationalSkill
 from ovos_workshop.skills import OVOSSkill
 
+from .asking import Asking
 from . import sheet, songbook, stage
 from .singer import Singer
 from .voice import device_voice, voice_id
@@ -48,7 +50,7 @@ SHY_AFTER = 3600          # shy again when it hasn't sung for an hour
 COAXED = "coaxed"
 
 
-class KaraokeSkill(OVOSSkill):
+class KaraokeSkill(Asking, ConversationalSkill):
 
     def __init__(self, *args, **kwargs):
         # before OVOSSkill's own setup: its intents are registered, and can
@@ -123,7 +125,7 @@ class KaraokeSkill(OVOSSkill):
         nervous about my voice, but here goes nothing"): it says no, and
         sings when you encourage it."""
         if time.time() - self._last_sung > SHY_AFTER:
-            answer = self.get_response("shy", num_retries=0)
+            answer = self.listen_for_answer("shy", num_retries=0)
             if not answer or not self.voc_match(answer, "encourage"):
                 self.speak_dialog("maybe_later")
                 return
@@ -160,10 +162,10 @@ class KaraokeSkill(OVOSSkill):
         titles = [songbook.short_title(e.title) for e in found[:6]]
         self._show_list(found[:6])
         if len(found) == 1:
-            if self.ask_yesno("found_one", {"song": titles[0]}) == "yes":
+            if self.ask_yes_no("found_one", {"song": titles[0]}) == "yes":
                 self._start(found[0].title, "sing")
             return
-        answer = self.get_response("found_many", {"songs": self._join(titles)}, num_retries=0)
+        answer = self.listen_for_answer("found_many", {"songs": self._join(titles)}, num_retries=0)
         pick = songbook.find(answer or "", found, self.lang) if answer else None
         if pick:
             self._start(pick.title, "karaoke" if self.voc_match(answer, "karaoke") else "sing")
@@ -330,13 +332,15 @@ class KaraokeSkill(OVOSSkill):
 
     def can_stop(self, message=None) -> bool:
         """ovos-workshop 8 asks before it stops a skill: only while a song is on."""
-        return self._run is not None
+        return self._run is not None or self.is_asking()
 
     def stop(self):
+        asking = self.is_asking()
+        self.wake()                                   # a question waiting now ends
         with self._lock:
             run, self._run = self._run, None
         if run is None:
-            return False
+            return asking
         run.set()
         self.bus.emit(Message("ovos.midi.stop", {"source": self.skill_id}))
         self.bus.emit(Message(ENDED_MSG))
