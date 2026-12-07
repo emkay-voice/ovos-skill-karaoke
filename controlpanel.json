@@ -61,6 +61,16 @@
      "type": "lines",
      "hint": "karaoke.folders.hint",
      "max_length": 2000
+    },
+    {
+     "name": "answer_seconds",
+     "label": "karaoke.answer_seconds",
+     "hint": "karaoke.answer_seconds.hint",
+     "type": "number",
+     "default": 30,
+     "min": 10,
+     "max": 300,
+     "step": 5
     }
    ]
   }

@@ -220,6 +220,9 @@ plugin's README.
 The settings also have a page in the [control panel](https://github.com/OpenVoiceOS/ovos-control-panel), under Music, in the languages
 the skill speaks (`controlpanel.json`).
 
+**Time to think** (`answer_seconds`, 30 seconds): the questions are answered without the
+wake word – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+
 ## Install
 ```bash
 pip install ovos-skill-karaoke

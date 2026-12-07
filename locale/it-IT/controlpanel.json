@@ -10,5 +10,7 @@
  "karaoke.songbook": "Canzoniere online",
  "karaoke.songbook.hint": "Lascialo vuoto per cantare solo le canzoni sul dispositivo.",
  "karaoke.folders": "Le tue cartelle di canzoni",
- "karaoke.folders.hint": "Una cartella per riga, con i tuoi file .kar. Le tue canzoni vengono prima."
+ "karaoke.folders.hint": "Una cartella per riga, con i tuoi file .kar. Le tue canzoni vengono prima.",
+ "karaoke.answer_seconds": "Tempo per pensare (secondi)",
+ "karaoke.answer_seconds.hint": "Quanto aspetta in silenzio una risposta – ascoltando senza parola di attivazione – prima di un gentile promemoria."
 }

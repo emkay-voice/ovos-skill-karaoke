@@ -10,5 +10,7 @@
  "karaoke.songbook": "Cançoner en línia",
  "karaoke.songbook.hint": "Deixeu-lo buit per cantar només les cançons del dispositiu.",
  "karaoke.folders": "Les vostres carpetes de cançons",
- "karaoke.folders.hint": "Una carpeta per línia, amb els vostres fitxers .kar. Les vostres cançons van primer."
+ "karaoke.folders.hint": "Una carpeta per línia, amb els vostres fitxers .kar. Les vostres cançons van primer.",
+ "karaoke.answer_seconds": "Temps per pensar (segons)",
+ "karaoke.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
 }

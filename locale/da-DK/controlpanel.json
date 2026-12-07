@@ -10,5 +10,7 @@
  "karaoke.songbook": "Online sangbog",
  "karaoke.songbook.hint": "Lad den være tom for kun at synge sangene på enheden.",
  "karaoke.folders": "Dine egne sangmapper",
- "karaoke.folders.hint": "Én mappe pr. linje, med dine egne .kar-filer. Dine egne sange kommer først."
+ "karaoke.folders.hint": "Én mappe pr. linje, med dine egne .kar-filer. Dine egne sange kommer først.",
+ "karaoke.answer_seconds": "Betænkningstid (sekunder)",
+ "karaoke.answer_seconds.hint": "Hvor længe der ventes stille på et svar – og lyttes uden vækkeord – før en venlig påmindelse."
 }

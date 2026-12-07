@@ -10,5 +10,7 @@
  "karaoke.songbook": "Online songbook",
  "karaoke.songbook.hint": "Leave it empty to sing only the songs on the device.",
  "karaoke.folders": "Your own song folders",
- "karaoke.folders.hint": "One folder per line, with your own .kar files. Your own songs come first."
+ "karaoke.folders.hint": "One folder per line, with your own .kar files. Your own songs come first.",
+ "karaoke.answer_seconds": "Time to think (seconds)",
+ "karaoke.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder."
 }
