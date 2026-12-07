@@ -10,5 +10,7 @@
  "karaoke.songbook": "Sångbok på nätet",
  "karaoke.songbook.hint": "Lämna den tom för att bara sjunga låtarna på enheten.",
  "karaoke.folders": "Dina egna låtmappar",
- "karaoke.folders.hint": "En mapp per rad, med dina egna .kar-filer. Dina egna låtar kommer först."
+ "karaoke.folders.hint": "En mapp per rad, med dina egna .kar-filer. Dina egna låtar kommer först.",
+ "karaoke.answer_seconds": "Betänketid (sekunder)",
+ "karaoke.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
 }

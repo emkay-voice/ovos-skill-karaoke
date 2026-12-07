@@ -22,21 +22,25 @@ converse(), which hands it to the waiting question - one Event per session,
 nothing else. "stop" (ovos-core's stop pipeline comes before converse) wakes
 the same Event, so a question ends at once.
 
+While a question waits, the answer is heard without the wake word, however
+long you think (ovos-patient-listening: the listener's hybrid mode, kept open,
+and put back as it was afterwards), with "take your time" and "are you still
+there?" before it gives up. How long is the setting answer_seconds. Only while
+a question waits - never while music plays.
+
 The same file is in every quiz skill of emkay-voice; keep them alike.
 """
 import threading
 
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import SessionManager
+from ovos_patient_listening import NOTHING, PatientListening
 
 try:
     from ovos_bus_client.message import dig_for_message
 except ImportError:  # older ovos-bus-client
     def dig_for_message():
         return None
-
-#: Seconds to wait for an answer before listening once more.
-ANSWER_WAIT = 20
 
 
 def session_id(message):
@@ -46,11 +50,13 @@ def session_id(message):
         return "default"
 
 
-class Asking:
+class Asking(PatientListening):
     """Mixed into a ConversationalSkill. The skill calls listen_for_answer()
     where it used to call get_response() (ask_yes_no() for ask_yesno()),
     and wake() on stop. A skill with its own converse() asks answer_wanted()
     and take_answer() first."""
+
+    answer_seconds = 30            # quiet seconds before each reminder (ovos-patient-listening)
 
     def _waiters(self):
         waiters = self.__dict__.get("_asking_waiters")
@@ -62,9 +68,10 @@ class Asking:
         return self._waiters().setdefault(sid, {"event": threading.Event(), "answer": None, "open": False})
 
     def listen_for_answer(self, dialog="", data=None, num_retries=2, message=None):
-        """Say the question and wait for the next thing the user says.
-        Returns it, or None when nothing came after num_retries more
-        listening windows, or when wake() ended the wait."""
+        """Say the question and wait for the next thing the user says,
+        listening without the wake word. Returns it, or None when nothing came
+        after num_retries reminders ("take your time", "are you still
+        there?"), or when wake() ended the wait."""
         message = message or dig_for_message()
         # asked outside a handler (a thread of the skill's own): the answer may
         # come from whichever session, as there is no telling which one asked
@@ -74,22 +81,20 @@ class Asking:
         waiter["answer"] = None
         waiter["event"].clear()
         waiter["open"] = True
+        listens_on = self.listen_on(message if message.msg_type else None)
         try:
             self.keep_active()
             if dialog:
                 self.speak_dialog(dialog, data or {}, expect_response=True, wait=True)
-            else:
+            elif not listens_on:
                 self.bus.emit(message.forward("mycroft.mic.listen"))
-            tries = 0
-            while not waiter["event"].wait(self._answer_wait()):
-                tries += 1
-                if tries > num_retries:
-                    break
-                self.keep_active()
-                self.bus.emit(message.forward("mycroft.mic.listen"))
-            return waiter["answer"]
+            answer = self.wait_with_reminders(
+                lambda seconds: waiter["answer"] if waiter["event"].wait(seconds) else NOTHING,
+                reminders=num_retries, still=lambda: waiter["open"])
+            return None if answer is NOTHING else answer
         finally:
             waiter["open"] = False
+            self.listen_as_before()
 
     def ask_yes_no(self, dialog, data=None, message=None):
         """ask_yesno() through converse: "yes", "no", what else was said, or None."""
@@ -101,12 +106,6 @@ class Asking:
         except Exception:  # no yes/no engine in this ovos-workshop
             answer = None
         return "yes" if answer is True else "no" if answer is False else response
-
-    def _answer_wait(self):
-        try:
-            return float(self.config_core.get("skills", {}).get("get_response_timeout", ANSWER_WAIT))
-        except Exception:
-            return ANSWER_WAIT
 
     def wake(self, sid=None):
         """End the wait of a question (of one session, or of all)."""

@@ -10,5 +10,7 @@
  "karaoke.songbook": "Online liedboek",
  "karaoke.songbook.hint": "Laat leeg om alleen de liedjes op het apparaat te zingen.",
  "karaoke.folders": "Je eigen liedmappen",
- "karaoke.folders.hint": "Eén map per regel, met je eigen .kar-bestanden. Je eigen liedjes gaan voor."
+ "karaoke.folders.hint": "Eén map per regel, met je eigen .kar-bestanden. Je eigen liedjes gaan voor.",
+ "karaoke.answer_seconds": "Bedenktijd (seconden)",
+ "karaoke.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
 }

@@ -10,5 +10,7 @@
  "karaoke.songbook": "Cancioneiro en liña",
  "karaoke.songbook.hint": "Déixao baleiro para cantar só as cancións do dispositivo.",
  "karaoke.folders": "Os teus cartafoles de cancións",
- "karaoke.folders.hint": "Un cartafol por liña, cos teus ficheiros .kar. As túas cancións van primeiro."
+ "karaoke.folders.hint": "Un cartafol por liña, cos teus ficheiros .kar. As túas cancións van primeiro.",
+ "karaoke.answer_seconds": "Tempo para pensar (segundos)",
+ "karaoke.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable."
 }

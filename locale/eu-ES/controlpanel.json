@@ -10,5 +10,7 @@
  "karaoke.songbook": "Lineako abesti-liburua",
  "karaoke.songbook.hint": "Utzi hutsik gailuko abestiak bakarrik abesteko.",
  "karaoke.folders": "Zure abesti-karpetak",
- "karaoke.folders.hint": "Karpeta bat lerro bakoitzeko, zure .kar fitxategiekin. Zure abestiak lehenik."
+ "karaoke.folders.hint": "Karpeta bat lerro bakoitzeko, zure .kar fitxategiekin. Zure abestiak lehenik.",
+ "karaoke.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "karaoke.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
 }
