@@ -3,6 +3,7 @@
  "id": "karaoke",
  "title": "karaoke.title",
  "group": "music",
+ "icon": "controlpanel.svg",
  "order": 20,
  "bus": "ovos.karaoke.",
  "blocks": [
