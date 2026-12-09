@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Karaoke
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-karaoke/main/icon.png' card_color='#ffcc33' width='50' height='50' style='vertical-align:bottom'/> Karaoke
 
 Your OVOS performs songs with a band behind it, in its own voice: it says
 the words in time with the music, so you can understand every word - or,
@@ -137,14 +137,14 @@ in the songbook.
 
 ### The online songbook
 
-[`songbook/`](songbook/) in this repository: `index.json` lists the songs,
+[`songbook/`](https://github.com/emkay-voice/ovos-skill-karaoke/blob/main/songbook/) in this repository: `index.json` lists the songs,
 each a `.kar` file. The skill fetches the list when a song isn't on the
 device, and keeps a song once it has been sung. Another songbook can be set
 with `songbook_url`; an empty one keeps the skill offline.
 
-The songbook's sources are the ABC files in [`tools/songs/`](tools/songs/)
+The songbook's sources are the ABC files in [`tools/songs/`](https://github.com/emkay-voice/ovos-skill-karaoke/blob/main/tools/songs/)
 (melody, chords and lyrics), arranged into `.kar` files by
-`tools/arrange.py` - see [DEVELOPMENT.md](DEVELOPMENT.md) to add a song.
+`tools/arrange.py` - see [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-karaoke/blob/main/DEVELOPMENT.md) to add a song.
 
 ## How it sings
 
@@ -230,7 +230,7 @@ pip install ovos-skill-karaoke
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-karaoke/blob/main/DEVELOPMENT.md).
 
 ## Searching
 
