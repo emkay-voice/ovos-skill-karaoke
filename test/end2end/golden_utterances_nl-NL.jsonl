@@ -1,0 +1,12 @@
+{"utterance": "zoek een liedje over kerst", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "find_song.intent", "machine_generated": true}
+{"utterance": "karaoke Jingle Bells", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "karaoke", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "start karaoke", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "laten we karaoke doen", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "welke liedjes kun je zingen", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "welke liedjes ken je", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "wat staat er in je liedjesboek", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "zing Daisy Bell", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "zing een liedje", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "zing iets", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "zing voor me", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}

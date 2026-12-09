@@ -1,0 +1,12 @@
+{"utterance": "procura uma música sobre o Natal", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "find_song.intent", "machine_generated": true}
+{"utterance": "karaokê Jingle Bells", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "karaokê", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "começa o karaokê", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "vamos fazer karaokê", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "que músicas você sabe cantar", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "que músicas você conhece", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "o que tem no seu songbook", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "canta Daisy Bell", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "canta uma música", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta alguma coisa", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta pra mim", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}

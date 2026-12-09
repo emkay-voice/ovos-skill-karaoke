@@ -1,0 +1,11 @@
+{"utterance": "karaoke Jingle Bells", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "karaoke", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "avvia il karaoke", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "facciamo karaoke", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "quali canzoni sai cantare", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "quali canzoni conosci", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "cosa c'è nel tuo canzoniere", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "canta Daisy Bell", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "canta una canzone", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta qualcosa", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta per me", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}

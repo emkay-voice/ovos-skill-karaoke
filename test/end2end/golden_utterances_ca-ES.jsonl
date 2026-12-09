@@ -1,0 +1,12 @@
+{"utterance": "busca una cançó sobre el Nadal", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "find_song.intent", "machine_generated": true}
+{"utterance": "karaoke Jingle Bells", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "karaoke", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "comença el karaoke", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "fem karaoke", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "quines cançons saps cantar", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "quines cançons coneixes", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "què hi ha al teu cançoner", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "canta Daisy Bell", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "canta una cançó", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta alguna cosa", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta per a mi", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}

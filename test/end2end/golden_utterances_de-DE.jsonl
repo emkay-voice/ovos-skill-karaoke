@@ -1,0 +1,12 @@
+{"utterance": "finde ein Lied über Weihnachten", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "find_song.intent", "machine_generated": true}
+{"utterance": "Karaoke Jingle Bells", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "Karaoke", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "starte Karaoke", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "lass uns Karaoke machen", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "welche Lieder kannst du singen", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "welche Lieder kennst du", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "was ist in deinem Liederbuch", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "sing Daisy Bell", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "sing ein Lied", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "sing etwas", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "sing für mich", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}

@@ -1,0 +1,12 @@
+{"utterance": "bilatu Gabonei buruzko abesti bat", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "find_song.intent", "machine_generated": true}
+{"utterance": "karaokea Jingle Bells", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke.intent", "machine_generated": true}
+{"utterance": "karaokea", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "hasi karaokea", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "egin dezagun karaokea", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any.intent", "machine_generated": true}
+{"utterance": "zein abesti dakizkizu", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "zein abesti ezagutzen dituzu", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "zer dago zure abesti liburuan", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs.intent", "machine_generated": true}
+{"utterance": "abestu Daisy Bell", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing.intent", "machine_generated": true}
+{"utterance": "abestu abesti bat", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "abestu zerbait", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "abestu niretzat", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
