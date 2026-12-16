@@ -10,3 +10,5 @@
 {"utterance": "canta una cançó", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta alguna cosa", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta per a mi", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta-la una altra vegada", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "torna-la a cantar", "lang": "ca-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

@@ -37,6 +37,7 @@ DEVELOPMENT.md).
 "what songs can you sing"
 "find a song about christmas"       by title, kind or words of the song
 "can you sing a song?"              it's shy - say "come on"
+"sing it again" / "encore"          the last song once more
 "stop"
 
 "syng Hej Emkay"                    (Danish)
@@ -176,6 +177,11 @@ singing *Daisy Bell* is charming rather than correct.
   `ovos.karaoke.ended` when the song is over, so a GUI can show them under
   the face - Emkay does. With `sing_screen` set to `lyrics` the words are
   shown as in karaoke instead.
+- **The face's expressions**, with [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web):
+  `singing` as it starts to sing, `happy` when the band plays alone between
+  two lines, `proud` when a song is over and `laughing` at *"sing it again"*.
+  Each is an `ovos.face.expression` message for a few seconds; a GUI without
+  faces ignores it.
 
 ## From another skill
 

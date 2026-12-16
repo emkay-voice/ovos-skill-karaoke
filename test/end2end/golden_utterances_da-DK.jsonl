@@ -3,3 +3,5 @@
 {"utterance": "karaoke jingle bells", "lang": "da-DK", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke"}
 {"utterance": "start karaoke", "lang": "da-DK", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any"}
 {"utterance": "hvilke sange kan du synge", "lang": "da-DK", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs"}
+{"utterance": "syng den igen", "lang": "da-DK", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "syng den en gang til", "lang": "da-DK", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

@@ -45,9 +45,26 @@ ENDED_MSG = "ovos.karaoke.ended"
 MIDI_WAIT = 3.0           # seconds to wait for the MIDI plugin to answer
 START_AFTER = 1.0         # the song starts this long after it is sent (plus the plugin's latency)
 SHY_AFTER = 3600          # shy again when it hasn't sung for an hour
+#: the face's expressions (ovos-gui-web draws them; other GUIs ignore the message)
+FACE = "ovos.face.expression"
+#: a gap this long between two lines (seconds) is the band's alone: the face enjoys it
+INSTRUMENTAL = 8.0
 #: a song's tag: it begins by giving in ("Okay... okay, I'll sing"), so it is
 #: the one sung after "can you sing a song?" - "no" - "come on"
 COAXED = "coaxed"
+
+
+def instrumentals(lines, gap=INSTRUMENTAL):
+    """When the band plays alone between two lines (a gap of `gap` seconds
+    or more): a moment after the last sung note."""
+    out = []
+    for this, nxt in zip(lines, lines[1:]):
+        if not this or not nxt:
+            continue
+        end = max((n.end for s in this for n in s.notes), default=this[-1].time)
+        if nxt[0].time - end >= gap:
+            out.append(end + 1.0)
+    return out
 
 
 class KaraokeSkill(Asking, ConversationalSkill):
@@ -58,6 +75,7 @@ class KaraokeSkill(Asking, ConversationalSkill):
         self._singers = {}
         self._run = None          # threading.Event of the running performance
         self._last_sung = 0.0     # when it last sang (it's shy when it hasn't for a while)
+        self._last_song = None    # (entry, mode) of the last song - for "sing it again"
         self._lock = threading.Lock()
         super().__init__(*args, **kwargs)
 
@@ -144,6 +162,23 @@ class KaraokeSkill(Asking, ConversationalSkill):
         mode = "karaoke" if message.data.get("mode") == "karaoke" else "sing"
         self._start(str(message.data.get("song") or ""), mode)
 
+    @intent_handler("again.intent")
+    def handle_again(self, message):
+        """"Sing it again", "encore": the last song once more - with a laugh.
+        Nothing sung yet: a song of its own choosing, and no shyness."""
+        self._face("laughing")
+        if self._last_song is None:
+            self._start("", "sing")
+            return
+        entry, mode = self._last_song
+        self._start("", mode, entry=entry, quiet=True)
+
+    def _face(self, name, seconds=3):
+        """The face for a moment: singing as a song starts, enjoying the band,
+        proud at the end. While it sings the eyes keep it, and the mouth
+        follows the song."""
+        self.bus.emit(Message(FACE, {"name": name, "seconds": seconds}))
+
     @intent_handler("karaoke.intent")
     def handle_karaoke(self, message):
         self._start(message.data.get("song", ""), "karaoke")
@@ -220,6 +255,7 @@ class KaraokeSkill(Asking, ConversationalSkill):
             return
         if mode == "sing":
             self._last_sung = time.time()
+        self._last_song = (entry, mode)
         self._perform(perf, title, band)
 
     def _band(self):
@@ -279,7 +315,8 @@ class KaraokeSkill(Asking, ConversationalSkill):
         # the lines the device says ("first we need some drums!") at theirs
         events = [(0.0, "start", "")] + [(max(0.0, ln[0].time - 0.6), "line", "") for ln in lines] + \
                  [(s.time, "syllable", "") for s in song.syllables] + \
-                 [(t, "say", text) for t, text in song.spoken]
+                 [(t, "say", text) for t, text in song.spoken] + \
+                 [(t, "instrumental", "") for t in instrumentals(lines)]
         events.sort(key=lambda e: e[0])
         line_idx = -1
         shown = False
@@ -288,6 +325,11 @@ class KaraokeSkill(Asking, ConversationalSkill):
             if run.wait(max(0.0, delay)):
                 return
             now = time.monotonic() - t0
+            if kind == "start" and perf.mode == "sing":
+                self._face("singing", 4)     # falls back to happy until it's drawn
+            if kind == "instrumental":
+                self._face("happy", 3)       # the band plays alone
+                continue
             if kind == "say":
                 upcoming = next((ln for ln in lines if ln[0].time > now), [])
                 self.bus.emit(Message(LYRICS_MSG, {"title": title, "line": text, "spoken": True,
@@ -326,6 +368,7 @@ class KaraokeSkill(Asking, ConversationalSkill):
         run.set()
         self.bus.emit(Message(ENDED_MSG))
         self.gui.release()
+        self._face("proud", 3)        # the song is over - sung, or sung along to
         if mode == "sing":            # as Mycroft did: "thank you for listening", "now you try"
             self._last_sung = time.time()
             self.speak_dialog("after_song")

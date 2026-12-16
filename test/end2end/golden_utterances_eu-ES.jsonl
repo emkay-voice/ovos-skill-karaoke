@@ -10,3 +10,5 @@
 {"utterance": "abestu abesti bat", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "abestu zerbait", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "abestu niretzat", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "abestu berriro", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "abestu beste behin", "lang": "eu-ES", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

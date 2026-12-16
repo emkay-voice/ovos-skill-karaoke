@@ -3,3 +3,5 @@
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "karaoke jingle bells", "lang": "nb-NO", "intent_label": "karaoke", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "start karaoke", "lang": "nb-NO", "intent_label": "karaoke_any", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "hvilke sanger kan du synge", "lang": "nb-NO", "intent_label": "list_songs", "machine_generated": true, "needs_manual": true}
+{"utterance": "syng den igjen", "lang": "nb-NO", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "syng den en gang til", "lang": "nb-NO", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

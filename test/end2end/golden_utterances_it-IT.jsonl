@@ -9,3 +9,5 @@
 {"utterance": "canta una canzone", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta qualcosa", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta per me", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "cantala di nuovo", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "cantala ancora", "lang": "it-IT", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

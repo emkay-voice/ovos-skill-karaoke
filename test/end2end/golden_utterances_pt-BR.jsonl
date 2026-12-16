@@ -10,3 +10,5 @@
 {"utterance": "canta uma música", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta alguma coisa", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "canta pra mim", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "canta de novo", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "canta essa de novo", "lang": "pt-BR", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
