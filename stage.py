@@ -27,7 +27,7 @@ import numpy as np
 from .dsp import clarify
 from .song import Song, load
 
-VERSION = "6"   # bump when the voice changes, so old ones are made again
+VERSION = "7"   # bump when the voice changes, so old ones are made again (7: on 32-bit Pyodide the voice was cut to pieces)
 SR = 24000
 
 

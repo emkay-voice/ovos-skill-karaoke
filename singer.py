@@ -195,7 +195,7 @@ class Singer:
             sylls = [s for s in line if s.notes]
             x, wsr = self.word(self._sentence(song, line))
             if wsr != sr:
-                x = np.interp(np.arange(int(len(x) * sr / wsr)) * wsr / sr, np.arange(len(x)), x)
+                x = np.interp(np.arange(int(len(x) * sr / wsr), dtype=np.float64) * wsr / sr, np.arange(len(x)), x)
             f0, hop, flen = yin_f0(x, sr)
             marks, periods, voiced = pitch_marks(x, sr, clean_f0(f0), hop, flen)
             segs = self._talk_layout(x, sylls, sr)
@@ -209,7 +209,7 @@ class Singer:
                 continue
             x, wsr = self.sung_word(text, len(sylls))
             if wsr != sr:
-                x = np.interp(np.arange(int(len(x) * sr / wsr)) * wsr / sr, np.arange(len(x)), x)
+                x = np.interp(np.arange(int(len(x) * sr / wsr), dtype=np.float64) * wsr / sr, np.arange(len(x)), x)
             f0, hop, flen = yin_f0(x, sr)
             f0 = clean_f0(f0)
             voiced_f0 = f0[f0 > 0]
@@ -231,7 +231,7 @@ class Singer:
         visemes = sorted(visemes + said_vis, key=lambda v: v[1])
         if sr != out_sr:
             n = int(len(vocal) * out_sr / sr)
-            vocal = np.interp(np.arange(n) * sr / out_sr, np.arange(len(vocal)), vocal)
+            vocal = np.interp(np.arange(n, dtype=np.float64) * sr / out_sr, np.arange(len(vocal)), vocal)
         peak = np.abs(vocal).max()
         if peak > 0:
             vocal = vocal / peak
@@ -247,7 +247,7 @@ class Singer:
             x, wsr = self.speak(text)
             x = np.asarray(x, dtype=np.float64)
             if wsr != sr:
-                x = np.interp(np.arange(int(len(x) * sr / wsr)) * wsr / sr, np.arange(len(x)), x)
+                x = np.interp(np.arange(int(len(x) * sr / wsr), dtype=np.float64) * wsr / sr, np.arange(len(x)), x)
             x = x * (0.8 / (np.abs(x).max() or 1.0))
             a = int(t * sr)
             b = min(n, a + len(x))
