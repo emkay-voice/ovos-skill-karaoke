@@ -3,3 +3,5 @@
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "karaoke jingle bells", "lang": "sv-SE", "intent_label": "karaoke", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "starta karaoke", "lang": "sv-SE", "intent_label": "karaoke_any", "machine_generated": true, "needs_manual": true}
 {"skill_id": "ovos-skill-karaoke.emkay-voice", "utterance": "vilka låtar kan du sjunga", "lang": "sv-SE", "intent_label": "list_songs", "machine_generated": true, "needs_manual": true}
+{"utterance": "sjung den igen", "lang": "sv-SE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "sjung den en gång till", "lang": "sv-SE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

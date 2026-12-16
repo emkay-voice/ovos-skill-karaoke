@@ -4,3 +4,5 @@
 {"utterance": "karaoke hey emkay", "lang": "en-US", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke"}
 {"utterance": "start karaoke", "lang": "en-US", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "karaoke_any"}
 {"utterance": "what songs can you sing", "lang": "en-US", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "list_songs"}
+{"utterance": "sing it again", "lang": "en-US", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "sing that again", "lang": "en-US", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

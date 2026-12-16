@@ -10,3 +10,5 @@
 {"utterance": "zing een liedje", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "zing iets", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "zing voor me", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "zing het nog een keer", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "zing dat nog eens", "lang": "nl-NL", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}

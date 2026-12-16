@@ -10,3 +10,5 @@
 {"utterance": "sing ein Lied", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "sing etwas", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
 {"utterance": "sing für mich", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "sing_any.intent", "machine_generated": true}
+{"utterance": "sing es noch einmal", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
+{"utterance": "sing das noch mal", "lang": "de-DE", "skill_id": "ovos-skill-karaoke.emkay-voice", "intent_label": "again"}
