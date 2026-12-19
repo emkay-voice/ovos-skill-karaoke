@@ -1,0 +1,47 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  enclosure.mouth.viseme_list:
+    when: keep the screen (and the words on the bus) in time with the song
+    data: '{start, visemes}'
+  mycroft.mic.listen:
+    when: say the question and wait for the next thing the user says, listening without the wake word
+  opm.tts.query:
+    when: asks whether the device's voice can be used for singing
+  ovos.face.expression:
+    when: 'the face for a moment: singing as a song starts, enjoying the band, proud at the end'
+    data: '{name, seconds}'
+  ovos.karaoke.ended:
+    when: a song is over
+  ovos.karaoke.lyrics:
+    when: keep the screen (and the words on the bus) in time with the song
+    data: '{line, mode, next, spoken, title}'
+  ovos.midi.clip:
+    when: 'the band (the song''s file) and, when Emkay sings, the voice (a clip): sent to the MIDI plugin to start
+      at the same moment'
+  ovos.midi.play:
+    when: 'the band (the song''s file) and, when Emkay sings, the voice (a clip): sent to the MIDI plugin to start
+      at the same moment'
+    data: '{at, data, mute, source, transpose}'
+  ovos.midi.status:
+    when: 'ovos-phal-plugin-midi''s status, or None when it doesn''t answer (not installed, or not started yet:
+      OVOS'' PHAL service starts it)'
+  ovos.midi.stop:
+    when: stops the song's music on the MIDI synth
+    data: '{source}'
+  speak:b64_audio:
+    when: has the voice render a sung line as audio
+    data: '{lang, utterance}'
+listens:
+  opm.tts.query.response:
+    does: the answer to opm.tts.query, which it asked
+  ovos.karaoke.sing:
+    does: 'ovos.karaoke.sing {song, mode}: a song by name ("" for one of its own choosing), sung ("sing", the default)
+      or as karaoke, as if it had been asked for'
+  ovos.midi.clip.response:
+    does: the answer to ovos.midi.clip, which it asked
+  ovos.midi.status.response:
+    does: 'the answer: whether the MIDI synth is there and ready'
+  speak:b64_audio.response:
+    does: the answer to speak:b64_audio, which it asked
