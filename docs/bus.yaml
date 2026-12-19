@@ -25,8 +25,7 @@ emits:
       at the same moment'
     data: '{at, data, mute, source, transpose}'
   ovos.midi.status:
-    when: 'ovos-phal-plugin-midi''s status, or None when it doesn''t answer (not installed, or not started yet:
-      OVOS'' PHAL service starts it)'
+    when: asks whether the MIDI synth is there and ready
   ovos.midi.stop:
     when: stops the song's music on the MIDI synth
     data: '{source}'
