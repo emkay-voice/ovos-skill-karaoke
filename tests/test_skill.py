@@ -150,9 +150,9 @@ def test_a_song_read_as_a_name_is_the_shy_question(skill):
 
 def test_locales_match():
     """Every Emkay language has every file, and the slots are kept."""
-    langs = sorted(p.name for p in (ROOT / "locale").iterdir())
-    assert {"en-US", "da-DK", "de-DE", "es-ES", "fr-FR", "it-IT", "nl-NL", "pt-PT", "pt-BR",
-            "ca-ES", "eu-ES", "gl-ES"} <= set(langs)
+    # others come one file at a time from OVOS Localize and may be partial
+    langs = ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
+             "pt-BR", "pt-PT", "sv-SE"]
     files = {p.name for p in (ROOT / "locale" / "en-US").iterdir()}
     for lang in langs:
         assert {p.name for p in (ROOT / "locale" / lang).iterdir()} == files, lang
